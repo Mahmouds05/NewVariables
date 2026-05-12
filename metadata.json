@@ -1,0 +1,6 @@
+{
+  "name": "Smart Attendance Parser",
+  "description": "An AI-powered tool to extract attendance data from Arabic WhatsApp messages and export it to Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
