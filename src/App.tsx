@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import * as XLSX from 'xlsx';
-import { parseAttendanceMessages, AttendanceRecord } from './services/attendanceService';
+import { parseAttendanceMessages, AttendanceRecord } from './services/geminiService';
 
 const DEFAULT_REFERENCE = `أدهم عمر محمد محمد - 16445
 آلاء عبدالوهاب سيد - 16215
@@ -237,7 +237,8 @@ export default function App() {
                     </>
                   ) : (
                     <>
-                      تحليل البيانات
+                      <div className="p-1 px-2 border-2 border-white/30 rounded-md group-hover:bg-white/10">AI</div>
+                      معالجة ذكية للبيانات
                     </>
                   )}
                 </button>
@@ -293,6 +294,7 @@ export default function App() {
                         <thead>
                           <tr className="bg-slate-100 dark:bg-slate-800/50">
                             <th className="p-5 font-black text-slate-600 dark:text-slate-400 text-xs uppercase tracking-tighter">الموظف</th>
+                            <th className="p-5 font-black text-slate-600 dark:text-slate-400 text-xs uppercase tracking-tighter">الرقم الوظيفي</th>
                             <th className="p-5 font-black text-slate-600 dark:text-slate-400 text-xs uppercase tracking-tighter">نوع الإذن</th>
                             <th className="p-5 font-black text-slate-600 dark:text-slate-400 text-xs uppercase tracking-tighter text-center">التاريخ</th>
                           </tr>
@@ -308,7 +310,11 @@ export default function App() {
                             >
                               <td className="p-5">
                                 <div className="font-extrabold text-slate-800 dark:text-slate-100">{record.employeeName}</div>
-                                <div className="text-[10px] text-slate-400 dark:text-slate-500 font-mono mt-0.5 tracking-widest">#{record.employeeId}</div>
+                              </td>
+                              <td className="p-5">
+                                <span className="inline-flex items-center px-3 py-1 rounded-xl text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+                                  {record.employeeId || '—'}
+                                </span>
                               </td>
                               <td className="p-5">
                                 <div className="flex flex-col gap-1">
@@ -340,7 +346,7 @@ export default function App() {
                       <div className="w-24 h-24 bg-white dark:bg-slate-900 rounded-[2.5rem] flex items-center justify-center mb-6 shadow-2xl group-hover:scale-110 transition-transform duration-500 border border-slate-50 dark:border-slate-800">
                         <TableIcon className="w-12 h-12 text-blue-400/50" />
                       </div>
-                      <h3 className="text-xl font-extrabold text-slate-400 dark:text-slate-500">جاري معالجة البيانات ...</h3>
+                      <h3 className="text-xl font-extrabold text-slate-400 dark:text-slate-500">جاري مراجعة البيانات</h3>
                       <p className="text-sm mt-3 opacity-60">سيتم استعراض النتائج فور المعالجة</p>
                     </div>
                   )}
@@ -403,7 +409,7 @@ export default function App() {
             <p className="font-bold">© {new Date().getFullYear()} نظام الحضور الذكي</p>
             <span className="hidden md:inline">•</span>
             <p className="flex items-center gap-1">
-              صمم بذكاء بواسطة <span className="text-blue-500 font-black">Attendance System</span>
+              صمم بذكاء بواسطة <span className="text-blue-500 font-black">AI Studio</span>
             </p>
           </div>
         </footer>
